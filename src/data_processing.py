@@ -21,7 +21,7 @@ def clean_and_merge(population_data, geographic_coordinates_data):
                             "Eswatini",
                             "Macao",
                             "Micronesia",
-                            "Brunei ",
+                            "Brunei",
                             "Sao Tome & Principe",
                             "St. Vincent & Grenadines",
                             "U.S. Virgin Islands",

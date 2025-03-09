@@ -8,7 +8,7 @@ def generate_population_map(data):
     # Initial the map
     population_world_map = folium.Map(
                                         location=[0.224472, -24.413472], 
-                                        zoom_start=1, 
+                                        zoom_start=2, 
                                         tiles='cartodb positron',
                                     ) 
 
@@ -70,6 +70,6 @@ def generate_population_map(data):
                                     prefix='fa')
                 )
             #population_world_map.add_child(circle)
-            marker_cluster.add_child(marker)    
+            marker_cluster.add_child(marker)
     
     return population_world_map

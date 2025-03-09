@@ -15,16 +15,19 @@ La estructura del proyecto está diseñada para ser modular, escalable y fácil 
     │   ├── population_by_Country_Capital_coordinates.csv       # Archivo CSV con la fusión de los dos datasets
     │   └── world_population_map.html                           # Archivo html donde se guarda el mapa generado
     │
-    ├── src/
-    │   ├── scraping.py             # Código Python para realizar el web scraping
-    │   ├── data_processing.py      # Funciones para procesar los datos antes de hacer el merge
-    │   └── map_generation.py       # Código para generar el mapa con folium
+    ├── notebooks/
+    │   └── world_population.ipynb      # Jupyter Notebook que contiene el código de todo el proyecto
     │
-    ├── .gitignore                  # Para ignorar archivos y carpetas como venv/ y otros temporales
-    ├── requirements.txt            # Archivo con las dependencias del proyecto
-    ├── README.md                   # Documento con la descripción del proyecto
-    ├── LICENSE                     # Licencia Apache v2
-    └── world_population.ipynb      # Jupyter Notebook que contiene el código de todo el proyecto
+    ├── src/
+    │   ├── scraping.py                 # Código Python para realizar el web scraping
+    │   ├── data_processing.py          # Funciones para procesar los datos antes de hacer el merge
+    │   └── map_generation.py           # Código para generar el mapa con folium
+    │
+    ├── .gitignore                      # Para ignorar archivos y carpetas como venv/ y otros temporales
+    ├── requirements.txt                # Archivo con las dependencias del proyecto
+    ├── README.md                       # Documento con la descripción del proyecto
+    ├── LICENSE                         # Licencia Apache v2
+    └── 
 ```
 
 ## Flujo de Trabajo
@@ -64,24 +67,35 @@ En el Jupyter Notebook world_population.ipynb, se puede observar cómo se integr
 
     # get data about population by country
     population_data = get_population_data()
-    population_data.to_csv('data/population_by_country.csv', index=False)
+    if population_data is not None:
+        population_data.to_csv('data/population_by_country.csv', index=False)
+    else:
+        print("Population data is None")
 
     # get data about capital latitude and longitude by country 
     geographic_coordinates_data = get_geographic_coordinates()
-    geographic_coordinates_data.to_csv('data/geographic_coordinates_by_country.csv', index=False)
+    if geographic_coordinates_data is not None:
+        geographic_coordinates_data.to_csv('data/geographic_coordinates_by_country.csv', index=False)
+    else:
+        print("Geographic coordinates data is None")
 
-    # Process and merge data
-    merged_data = clean_and_merge(population_data, geographic_coordinates_data)
-    merged_data.to_csv('data/population_by_Country_Capital_coordinates.csv', index=False)
-
-    # Generate map
-    population_map = generate_population_map(merged_data)
-
-    # show map
-    population_map
-
-    # save map
-    population_map.save("data/world_population_map.html")
+    if (population_data is not None and geographic_coordinates_data is not None):
+        # Process and merge data
+        merged_data = clean_and_merge(population_data, geographic_coordinates_data)
+        
+        if merged_data is not None:
+            merged_data.to_csv('data/population_by_Country_Capital_coordinates.csv', index=False)            
+            # Generate map
+            population_map = generate_population_map(merged_data)
+            # show map
+            display(population_map)            
+            # save map
+            population_map.save("data/world_population_map.html")
+        else:
+            print("Error, Merged data is None")            
+    else:
+        print("Error, Population data or Geographic coordinates data have problems")
+        
 ```
 
 ### 5. Archivos Generados
